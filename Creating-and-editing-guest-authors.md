@@ -1,4 +1,4 @@
-Guest authors can be created and managed under “Users” -\> “Guest Authors”.
+Guest authors can be created and managed under “Users” -\> “Guest Authors”. Guest author data is created and stored as a `guest-author` custom post type. 
 
 Guest authors can be aded as bylines without creating WordPress user accounts for them. Each guest author can have many of same fields a normal WordPress user would typically have, including display name, email address, and website. You can assign a featured image in order to override the avatar typically associated with the email address.
 
