@@ -154,26 +154,6 @@ endif;
 
 Use the  `coauthors_wp_list_authors()` template tag. This accepts many of the same arguments as `wp_list_authors()`. Look in template-tags.php for more details.
 
-## List posts by co-Authors
-
-```
-// Build the query arguments
-$args = array(
-    'post_type' => 'post',
-    'posts_per_page' => 10,
-    'post_status' => 'publish',
-    'author_name' => $user_login,
-);
-$author_query = new WP_Query( $args );
-
-if ( $author_query->have_posts() ) :
-    while ( $author_query->have_posts() ) : $author_query->the_post();
-
-    // Do your presentation
-
-    endwhile;
-endif;
-```
 
 ## Adding co-authors to custom post types
 
