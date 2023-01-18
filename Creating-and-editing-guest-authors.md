@@ -57,4 +57,4 @@ johnsmith, johnsmithwp
 janesmith, janesmith
 johndoe, johndoe123
 ```
-5. Import the WXR or CSV with either the [WordPress importer tool](https://wordpress.org/support/article/importing-content/) or the [WP-CLI command](https://developer.wordpress.org/cli/commands/import/) `wp import`.
+5. Import the WXR or CSV with the [WP-CLI command](https://developer.wordpress.org/cli/commands/import/) `wp import`.
