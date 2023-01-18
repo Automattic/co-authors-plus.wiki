@@ -159,9 +159,9 @@ Use the  `coauthors_wp_list_authors()` template tag. This accepts many of the sa
 
 To ensure posts with your CPT are counted, use the `coauthors_count_published_post_types` filter.
 
-    add_filter( 'coauthors\_count\_published\_post\_types', function( $post\_types ) {
-       $post\_types[] = 'my\_cpt\_slug';
-       return $post\_types;
+    add_filter( 'coauthors_count_published_post_types', function( $post_types ) {
+       $post_types[] = 'my_cpt_slug';
+       return $post_types;
     } );
 
 To display the metabox on your CPT, either call `register_post_type()` with `$args['supports']` containing `'author'`, or call `add_post_type_support( 'my_cpt_slug', 'author' );`
