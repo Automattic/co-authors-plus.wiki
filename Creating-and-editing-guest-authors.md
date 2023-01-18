@@ -1,4 +1,4 @@
-Guest authors can be created and managed under “Users” -\> “Guest Authors”. Guest author data is created and stored as a `guest-author` custom post type. 
+Guest authors can be created and managed under “Users” -\> “Guest Authors”. Guest author data is created and stored as a `guest_author` custom post type. 
 
 Guest authors can be aded as bylines without creating WordPress user accounts for them. Each guest author can have many of same fields a normal WordPress user would typically have, including display name, email address, and website. You can assign a featured image in order to override the avatar typically associated with the email address.
 
@@ -57,4 +57,4 @@ johnsmith, johnsmithwp
 janesmith, janesmith
 johndoe, johndoe123
 ```
-5. Import both the WXR and CSV with the [WP-CLI command](https://developer.wordpress.org/cli/commands/import/) `wp import`.
+5. Import both the WXR and CSV with the [WP-CLI command](https://developer.wordpress.org/cli/commands/import/) `wp import`. The [WordPress Import tool](https://wordpress.org/support/article/tools-import-screen/) cannot be used for importing these files. 
