@@ -49,7 +49,7 @@ Steps to migrate all users/authors to a site:
 
 1. Install the Co-Authors Plus plugin on a staging site.
 2. Run the [create-guest-authors CLI command](https://github.com/Automattic/Co-Authors-Plus/blob/master/php/class-wp-cli.php) to create the Guest Authors automatically.
-3. Perform an export from your staging site and save the resulting WXR file. The WP-CLI guest authors will be included in this export.
+3. Export Guest Authors from the "Tools"--\>"Export" screen of your staging site. Save the resulting WXR file. The WP-CLI guest authors will be included in this export.
 4. Create a mapping CSV file for editorial users who require real logins from their login on the staging site to their login on the production site (these may or may not be be the same). The CSV file format should be:
 
 ```
@@ -57,4 +57,4 @@ johnsmith, johnsmithwp
 janesmith, janesmith
 johndoe, johndoe123
 ```
-5. Import the WXR or CSV with the [WP-CLI command](https://developer.wordpress.org/cli/commands/import/) `wp import`.
+5. Import both the WXR and CSV with the [WP-CLI command](https://developer.wordpress.org/cli/commands/import/) `wp import`.
