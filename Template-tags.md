@@ -149,6 +149,20 @@ if ( ! function_exists( 'twentyten_posted_on' ) ) :
 	}
 endif;
 ```
+For the Neve Theme, add this to your child-theme functions.php:
+```
+add_filter( 'the_author_posts_link', function( $markup ) {
+	if ( ! function_exists( 'coauthors_posts_links' ) ) {
+		return $markup;
+	}
+
+	ob_start();
+	coauthors_posts_links();
+	$output = ob_get_contents();
+	ob_end_clean();
+	return $output;
+} );
+```
 
 ## Create a list of all co-authors
 
