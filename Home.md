@@ -24,4 +24,10 @@ $ wp --url=example.com co-authors-plus create-terms-for-posts
 
 ```
 
+## Glossary
+
+- User - a WordPress user account.
+- Guest author - a CAP-created co-author.
+- Co-author - in the context of a single post, a guest author or user assigned to the post alongside others.
+- Author - user with the role of author.
 
