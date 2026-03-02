@@ -130,7 +130,7 @@ if ( ! function_exists( 'twentyten_posted_on' ) ) :
 			);
 		else:
 			printf(
-				__( '<span class="%1$s"<Posted on</span> %2$s <span class="meta-sep">by</span> %3$s', 'twentyten' ),
+				__( '<span class="%1$s">Posted on</span> %2$s <span class="meta-sep">by</span> %3$s', 'twentyten' ),
 				'meta-prep meta-prep-author',
 				sprintf(
 					'<a href="%1$s" title="%2$s" rel="bookmark"><span class="entry-date">%3$s</span></a>',
