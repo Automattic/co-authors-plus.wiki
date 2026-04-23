@@ -4,6 +4,10 @@ WordPress offers template tags like [the_author()](https://developer.wordpress.o
 
 Co-Authors Plus has similar template tags for displaying multiple bylines. These are located in the template-tags.php file. Use the Co-Authors Plus template tags to list co-authors anywhere you'd normally list the author.
 
+> **Block themes and the block editor:** if you're on a block theme or want editorial flexibility over the byline markup, the [Co-Authors blocks](./Blocks) are usually the better fit. They receive the same post context and expose the same data without hand-editing PHP templates. The template tags remain first-class for classic themes and for places where you need programmatic output.
+>
+> **REST API:** to read co-authors from JavaScript or an external client, the core `coauthors` field on the post resource (`GET /wp/v2/posts/{id}`) and the plugin's `coauthors/v1/authors-by-term-ids` endpoint will usually serve you better than calling template tags server-side.
+
 ## Commonly used template tags
 
 Each of these template tags will present different aspects of the multiple bylines. For instance, the first will display the first and last name of each co-author without any links. The second will display the first and last name of each co-author linking back to their author profile page. And so on.
@@ -84,85 +88,25 @@ if ( function_exists( 'coauthors_posts_links' ) ) {
 }
 ```
 
-However, the example above is a relatively simplistic way of presenting bylines. There’s a good chance your theme will need an adaptation of it.
+However, the example above is a relatively simplistic way of presenting bylines. There's a good chance your theme will need an adaptation of it.
 
-For instance, here’s how the change looks for the Hybrid theme:
+### Classic themes
 
-```
-function hybrid_entry_author_shortcode( $attr ) {
-	$attr = shortcode_atts(
-		array(
-			'before' => '',
-			'after' => '',
-		),
-		$attr
-	);
+For a classic theme that already wraps `the_author_posts_link()` in its own function, filtering the output is often the least-invasive change. For example:
 
-	if ( function_exists( 'coauthors_posts_links' ) ) {
-		$author = coauthors_posts_links( null, null, null, null, false );
-	} else {
-		$author = '<span class="author vcard"><a class="url fn n" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '" title="' . esc_attr( get_the_author_meta( 'display_name' ) ) . '">' . get_the_author_meta( 'display_name' ) . '</a></span>';
-	}
-
-	return $attr['before'] . $author . $attr['after'];
-}
-```
-
-Here’s the new function for TwentyTen:
-
-```
-if ( ! function_exists( 'twentyten_posted_on' ) ) :
-	/**
-	 * Integrate Co-Authors Plus with TwentyTen by replacing twentyten_posted_on() with this function.
-	 */
-	function twentyten_posted_on() {
-		if ( function_exists( 'coauthors_posts_links' ) ) :
-			printf(
-				__( '<span class="%1$s">Posted on</span> %2$s <span class="meta-sep">by</span> %3$s', 'twentyten' ),
-				'meta-prep meta-prep-author',
-				sprintf(
-					'<a href="%1$s" title="%2$s" rel="bookmark"><span class="entry-date">%3$s</span></a>',
-					get_permalink(),
-					esc_attr( get_the_time() ),
-					get_the_date()
-				),
-				coauthors_posts_links( null, null, null, null, false )
-			);
-		else:
-			printf(
-				__( '<span class="%1$s">Posted on</span> %2$s <span class="meta-sep">by</span> %3$s', 'twentyten' ),
-				'meta-prep meta-prep-author',
-				sprintf(
-					'<a href="%1$s" title="%2$s" rel="bookmark"><span class="entry-date">%3$s</span></a>',
-					get_permalink(),
-					esc_attr( get_the_time() ),
-					get_the_date()
-				),
-				sprintf(
-					'<span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s">%3$s</a></span>',
-					get_author_posts_url( get_the_author_meta( 'ID' ) ),
-					esc_attr( sprintf( __( 'View all posts by %s', 'twentyten' ), get_the_author() ) ),
-					get_the_author()
-				)
-			);
-		endif;
-	}
-endif;
-```
-For the Neve Theme, add this to your child-theme functions.php:
-```
+```php
 add_filter( 'the_author_posts_link', function( $markup ) {
 	if ( ! function_exists( 'coauthors_posts_links' ) ) {
 		return $markup;
 	}
 
-	ob_start();
-	coauthors_posts_links();
-	$output = ob_get_contents();
-	ob_end_clean();
-	return $output;
+	return coauthors_posts_links( null, null, null, null, false );
 } );
 ```
+
+### Block themes
+
+Use the [Co-Authors blocks](./Blocks) in your byline template parts. No PHP required.
 
 ## Create a list of all co-authors
 

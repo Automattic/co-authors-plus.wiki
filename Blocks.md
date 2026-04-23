@@ -79,3 +79,17 @@ If you have written a plugin that modifies the REST API response, you can simila
 ## Block Non-support
 
 To declare a lack of support for Co-Author Plus blocks on your site, use the filter `coauthors_plus_support_blocks` to return `false`.
+
+## Changed in 4.0: block editor data store
+
+Before 4.0, the sidebar integration maintained its own Redux store (`cap/authors`). As of 4.0 the `cap/authors` store has been removed — co-authors are read from and written to WordPress's core entity store instead:
+
+```js
+// Read
+const termIds = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'coauthors' );
+
+// Write
+wp.data.dispatch( 'core/editor' ).editPost( { coauthors: [ 3, 11 ] } );
+```
+
+`getEditedPostAttribute( 'coauthors' )` returns an array of taxonomy term IDs. To resolve those to rich author data, call the `coauthors/v1/authors-by-term-ids` REST endpoint. See the in-repo [Upgrading to 4.0 guide](https://github.com/Automattic/Co-Authors-Plus/blob/main/docs/upgrading-to-4.0.md) for migration details.

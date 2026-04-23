@@ -1,8 +1,12 @@
-Guest authors can be created and managed under “Users” -\> “Guest Authors”. Guest author data is created and stored as a `guest_author` custom post type. (Guest authors can be created by administrative users or by any user that has the list_users capability)
+Guest authors can be created and managed under “Users” -\> “Guest Authors”. Guest author data is created and stored as a `guest-author` custom post type. (Guest authors can be created by administrative users or by any user that has the list_users capability)
 
 Guest authors can be added as bylines without creating WordPress user accounts for them. Each guest author can have many of same fields a normal WordPress user would typically have, including display name, email address, and website. You can assign a featured image in order to override the avatar typically associated with the email address.
 
 Once you’ve created your guest author, their byline can be assigned to a post using the normal Co-Authors Plus interface.
+
+## Privacy
+
+As of Co-Authors Plus 4.0, the `guest-author` custom post type is registered with `public => false`. The admin editor continues to work (`show_ui => true`), but front-end queries for `?post_type=guest-author` will not resolve, and guest authors no longer appear in listings of public post types (for example, Yoast SEO's sitemap). Consume guest authors through the plugin's template tags, blocks, or REST API instead.
 
 ## Permissions 
 
@@ -19,7 +23,7 @@ When a user is deleted from WordPress, they will be removed from all posts for w
 The default set of profile fields can easily be manipulated using accessible filters. To place your field in one of the existing post meta boxes, use something similar to this example:
 
 ```
-<php
+<?php
 /**
  * Add a "Google Plus" field to Co-Authors Plus Guest Author
  */
@@ -48,7 +52,7 @@ If you’re performing a migration of users to co-author guest authors, there ar
 Steps to migrate all users/authors to a site:
 
 1. Install the Co-Authors Plus plugin on a staging site.
-2. Run the [create-guest-authors CLI command](https://github.com/Automattic/Co-Authors-Plus/blob/master/php/class-wp-cli.php) to create the Guest Authors automatically.
+2. Run the [create-guest-authors CLI command](https://github.com/Automattic/Co-Authors-Plus/blob/main/php/class-wp-cli.php) to create the Guest Authors automatically.
 3. Export Guest Authors from the "Tools"--\>"Export" screen of your staging site. Save the resulting WXR file. The WP-CLI guest authors will be included in this export.
 4. Create a mapping CSV file for editorial users who require real logins from their login on the staging site to their login on the production site (these may or may not be be the same). The CSV file format should be:
 
